@@ -187,6 +187,7 @@ body.dark .topics button.on{color:#1a1308}
 #scrim.show{opacity:1;pointer-events:auto}
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100vw);background:var(--bg);z-index:41;box-shadow:var(--shadow);transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column}
 #drawer.show{transform:none}
+@media (min-width:1100px){body.dopen #scrim{display:none}body.dopen #main{margin-right:min(500px,42vw)}#drawer{width:min(500px,42vw)}body.dopen #act{left:calc((100vw - min(500px,42vw)) / 2 + 124px)}body.dopen.noside #act{left:calc((100vw - min(500px,42vw)) / 2)}}
 .dh{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 18px;border-bottom:1px solid var(--line)}
 .dh h3{margin:0;font-size:19px;flex:1;display:flex;align-items:center;gap:6px}
 .db{flex:1;overflow-y:auto;padding:14px 16px 40px;-webkit-overflow-scrolling:touch}
@@ -270,7 +271,25 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent)}
 #chapBtn{font-size:20px;font-weight:700;padding:6px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);margin-left:2px}
 #chapBtn:hover,#where:hover{background:var(--soft)}
 #where .car,#chapBtn .car{font-size:13px;color:var(--muted);font-weight:400}
-.nview{font-size:18px;line-height:1.85;white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:120px}
+.note-ed{min-height:280px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;font-size:18px;line-height:1.85;outline:none;word-break:break-word;-webkit-user-select:text;user-select:text}
+.note-ed:focus{border-color:var(--accent)}
+.note-ed:empty:before{content:attr(data-ph);color:var(--muted)}
+.note-ed mark,.nview mark{color:inherit;border-radius:3px;padding:0 1px}
+mark[data-c=y]{background:var(--h-yellow)}mark[data-c=g]{background:var(--h-green)}mark[data-c=p]{background:var(--h-pink)}
+blockquote.vq{margin:8px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;font-family:var(--vfont);font-size:17px;line-height:1.75}
+blockquote.vq>b:first-child{color:var(--accent);font-family:var(--ufont);font-size:15px}
+blockquote.vq i{font-style:normal;font-family:Georgia,serif;color:var(--muted);font-size:15px}
+.aud{display:flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 12px 4px 4px;margin:8px 0;width:fit-content;font-size:15px;font-family:var(--ufont);-webkit-user-select:none;user-select:none}
+.aud button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;color:var(--accent)}
+.aud .aplay{background:var(--accent);color:#fff}
+.aud .aplay svg{width:16px;height:16px}.aud .adel svg{width:16px;height:16px}
+.ntools{position:sticky;top:-14px;z-index:3;background:var(--bg);display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.tb{min-width:42px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;color:var(--fg)}
+.tb:active{background:var(--accent-soft)}
+.tb .sw{width:22px;height:22px;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.tb svg{width:19px;height:19px}.tbw{padding:0 12px}
+.tsep{width:1px;height:26px;background:var(--line);margin:0 2px}
+.nview{font-size:18px;line-height:1.85;white-space:normal;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:120px}
 .nview h2{font-size:21px;margin:0 0 8px;white-space:normal}
 a.vref{color:var(--accent);font-weight:500;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;cursor:pointer;border-radius:4px;padding:0 1px}
 a.vref:hover,a.vref.on{background:var(--accent-soft);text-decoration-style:solid}
@@ -717,6 +736,9 @@ Object.assign(ICON,{
   layout:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg>',
   rows:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18"/></svg>',
   go:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  mic:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  play:'<svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
 });
 
 /* ================= 書卷名稱、日期 ================= */
@@ -1043,7 +1065,7 @@ function renderAct(){
   const allBm=[...S.sel].every(k=>S.bm[k]);
   a.innerHTML=`<span class="cnt">已選 ${n} 節</span>`+COLORS.map(([c,nm])=>`<button class="dot" style="background:var(--h-${c})" data-hl="${c}" title="${nm}色螢光筆"></button>`).join("")+
   `<button class="dot none" data-hl="" title="清除螢光筆">${ICON.ban}</button><span class="sep"></span>`+
-  `<button class="ab" data-a="xref">${ICON.link}串珠</button><button class="ab" data-a="bm">${allBm?ICON.bmf:ICON.bm}書籤</button><button class="ab" data-a="note">${ICON.note}筆記</button><button class="ab" data-a="copy">${ICON.copy}複製</button><button class="ab" data-a="clear" title="取消選取">${ICON.x}</button>`;
+  `<button class="ab" data-a="xref">${ICON.link}串珠</button><button class="ab" data-a="bm">${allBm?ICON.bmf:ICON.bm}書籤</button><button class="ab" data-a="note">${ICON.note}加到筆記</button><button class="ab" data-a="copy">${ICON.copy}複製</button><button class="ab" data-a="clear" title="取消選取">${ICON.x}</button>`;
   a.classList.add("show");
 }
 $("#act").addEventListener("click",e=>{
@@ -1052,7 +1074,7 @@ $("#act").addEventListener("click",e=>{
   const b=e.target.closest("[data-a]"); if(!b)return; const a=b.dataset.a;
   if(a==="clear"){S.sel.clear();renderReader();renderAct();}
   if(a==="bm"){const all=[...S.sel].every(k=>S.bm[k]);const now=Date.now();S.sel.forEach(k=>{if(all)delete S.bm[k];else if(!S.bm[k])S.bm[k]={t:now,tag:""};});S.bm={...S.bm};saveBM();toast(all?"已移除書籤":"已加入書籤");S.sel.clear();renderReader();renderAct();}
-  if(a==="note"){const keys=[...S.sel];S.sel.clear();renderReader();renderAct();Panels.open("notes",{newWith:keys});}
+  if(a==="note"){openAddToNote([...S.sel]);}
   if(a==="copy"){copyText(selectionText([...S.sel]));S.sel.clear();renderReader();renderAct();}
   if(a==="xref"){const keys=[...S.sel].sort((x,y)=>splitKey(x)[2]-splitKey(y)[2]);Panels.open("xref",{key:keys[0]});}
 });
@@ -1125,9 +1147,9 @@ function lexGet(lang,key){const L=S.lex[lang];if(!L||!key)return null;if(L[key])
 
 /* ================= 側邊面板 ================= */
 const Panels={cur:null,opts:{},
-  open(name,opts={}){this.cur=name;this.opts=opts;$("#drawer").classList.add("show");$("#scrim").classList.add("show");this.render();
+  open(name,opts={}){this.cur=name;this.opts=opts;$("#drawer").classList.add("show");$("#scrim").classList.add("show");document.body.classList.add("dopen");this.render();
     document.querySelectorAll("[data-panel]").forEach(b=>b.classList.toggle("on",b.dataset.panel===name));},
-  close(){hidePop();if(this.cur==="notes"){NoteEd.flushNow();NoteEd.mode=null;}this.cur=null;$("#drawer").classList.remove("show");$("#scrim").classList.remove("show");document.querySelectorAll("[data-panel]").forEach(b=>b.classList.remove("on"));},
+  close(){hidePop();if(this.cur==="notes"){NoteEd.flushNow();NoteEd.mode=null;}this.cur=null;$("#drawer").classList.remove("show");$("#scrim").classList.remove("show");document.body.classList.remove("dopen");document.querySelectorAll("[data-panel]").forEach(b=>b.classList.remove("on"));},
   render(){const f={books:renderBooks,search:renderSearch,notes:renderNotes,marks:renderMarks,settings:renderSettings,word:renderWord,xref:renderXref}[this.cur];if(f)f(this.opts);},
   refresh(){if(this.cur==="marks"||this.cur==="settings")this.render();if(this.cur==="notes"&&!NoteEd.id)this.render();}
 };
@@ -1195,7 +1217,7 @@ $("#dbody").addEventListener("click",e=>{const j=e.target.closest("[data-jump]")
 const NoteEd={id:null,dirty:false,isNew:false,
   saveSoon:debounce(()=>NoteEd.flushNow(),900),
   flushNow(){if(!this.id||!this.dirty)return;const n=this.obj||S.notes.get(this.id);if(!n)return;S.notes.set(this.id,n);
-    if(this.isNew&&!n.title&&!n.body&&!(n.anchors||[]).length){this.dirty=false;return;}
+    if(this.isNew&&!n.title&&!n.body&&!(n.anchors||[]).length&&!(n.html||"").includes("aud")){this.dirty=false;return;}
     this.isNew=false;n.updated=Date.now();Store.write(this.id,{...n});this.dirty=false;const st=$("#nstatus");if(st)st.textContent="已儲存 ✓";rebuildNoteIndex();renderReader();}
 };
 function newNoteId(){return "note-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
@@ -1237,29 +1259,55 @@ function renderNoteEditor(id){
   const foot=`<div class="row" style="justify-content:flex-end;margin-top:10px"><span class="row"><button class="btn ghost sm" id="ncopy">${ICON.copy}複製</button><button class="btn danger sm" id="ndel">${ICON.trash}刪除</button></span></div>`;
   if(NoteEd.mode==="read"){
     setDrawer(head,`<div id="nanch" style="margin:0 0 10px"></div>
-      <div class="nview" id="nview">${n.title?`<h2>${linkify(n.title)}</h2>`:""}${n.body?linkify(n.body):'<span class="muted">（空白筆記）</span>'}</div>
+      <div class="nview" id="nview">${n.title?`<h2>${esc(n.title)}</h2>`:""}<div id="nvbody">${(n.html||n.body)?noteHTML(n):'<span class="muted">（空白筆記）</span>'}</div></div>
       <p class="hint" style="margin:8px 2px 0">底線的經文可以點，會跳出經文內容。</p>${foot}`);
-    $("#nedit").onclick=()=>{NoteEd.mode="edit";renderNoteEditor(id);setTimeout(()=>{const b=$("#nbody");if(b){b.focus();b.setSelectionRange(b.value.length,b.value.length);}},200);};
+    const nv=$("#nvbody"); linkifyDOM($("#nview")); hydrateAudio(nv,false);
+    $("#nedit").onclick=()=>{NoteEd.mode="edit";renderNoteEditor(id);setTimeout(()=>{const ed=$("#ned");if(ed){ed.focus();const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);}},200);};
     $("#nview").onclick=e=>{const a=e.target.closest("a.vref");if(a)showVersePop(a.dataset.refs,a);};
   } else {
-    const cnt=()=>{const k=parseRefs((n.title||"")+"\n"+(n.body||"")).length;return k?`偵測到 ${k} 處經文，按「儲存完成」後就能點選。`:"寫到經文，例如「約3:16」「羅8:28-30」「詩23篇」，完成後會變成可以點的連結。";};
-    setDrawer(head,`<input id="ntitle" placeholder="標題（可不填）" value="${esc(n.title||"")}">
+    setDrawer(head,`<div class="ntools" id="ntools">
+        <button class="tb" data-t="hl:y" title="黃色螢光筆"><span class="sw" style="background:var(--h-yellow)"></span></button>
+        <button class="tb" data-t="hl:g" title="綠色螢光筆"><span class="sw" style="background:var(--h-green)"></span></button>
+        <button class="tb" data-t="hl:p" title="粉紅螢光筆"><span class="sw" style="background:var(--h-pink)"></span></button>
+        <button class="tb" data-t="bold" title="粗體"><b>B</b></button>
+        <button class="tb" data-t="underline" title="底線"><u>U</u></button>
+        <button class="tb" data-t="clear" title="清除格式">${ICON.ban}</button>
+        <span class="tsep"></span>
+        <button class="tb tbw" data-t="rec" title="錄音">${ICON.mic}錄音</button>
+      </div>
+      <input id="ntitle" placeholder="標題（可不填）" value="${esc(n.title||"")}">
       <div id="nanch" style="margin:10px 0"></div>
-      <textarea id="nbody" placeholder="在這裡寫筆記，或直接貼上…">${esc(n.body||"")}</textarea>
-      <p class="hint" id="nhint" style="margin:6px 2px 0">${cnt()}</p>${foot}`);
-    const body=$("#nbody"),title=$("#ntitle");
-    const grow=()=>{body.style.height="auto";body.style.height=Math.max(260,body.scrollHeight+4)+"px";}; grow();
-    const updHint=debounce(()=>{const h=$("#nhint");if(h)h.textContent=cnt();},400);
-    const changed=()=>{n.title=title.value;n.body=body.value;NoteEd.dirty=true;$("#nstatus").textContent="儲存中…";NoteEd.saveSoon();updHint();};
-    title.oninput=changed; body.oninput=()=>{grow();changed();};
-    $("#ndone").onclick=()=>{n.title=title.value;n.body=body.value;NoteEd.dirty=true;NoteEd.flushNow();NoteEd.mode="read";renderNoteEditor(id);toast("筆記已儲存");};
-    if(!n.body&&!n.title)setTimeout(()=>body.focus(),250);
+      <div id="ned" class="note-ed" contenteditable="true" data-ph="在這裡寫筆記，或直接貼上…"></div>
+      <p class="hint" style="margin:6px 2px 0">先選取文字再按上面的螢光筆、粗體或底線。讀經時點選經文 →「加到筆記」可以放進這則筆記。</p>${foot}`);
+    const ed=$("#ned"),title=$("#ntitle");
+    ed.innerHTML=noteHTML(n); hydrateAudio(ed,true);
+    const changed=()=>{n.title=title.value;n.html=cleanNoteHTML(ed.innerHTML);n.body=htmlToText(n.html);NoteEd.dirty=true;$("#nstatus").textContent="儲存中…";NoteEd.saveSoon();};
+    title.oninput=changed; ed.oninput=changed;
+    ed.addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData).getData("text/plain");if(t!=null){e.preventDefault();document.execCommand("insertText",false,t);}});
+    const restore=()=>{ed.focus();if(NoteEd.range&&ed.contains(NoteEd.range.startContainer)){const sl=getSelection();sl.removeAllRanges();sl.addRange(NoteEd.range);}};
+    const fixSpans=()=>{ed.querySelectorAll("span,font").forEach(sp=>{const bg=sp.style.backgroundColor;if(HLRGB[bg]){const m=document.createElement("mark");m.dataset.c=HLRGB[bg];while(sp.firstChild)m.appendChild(sp.firstChild);sp.replaceWith(m);}});};
+    const act=t=>{
+      if(t==="rec"){startRecording((aid,sec)=>{insertIntoEditor(`<div class="aud" data-aid="${aid}" data-dur="${sec}" contenteditable="false"></div><div><br></div>`);hydrateAudio(ed,true);toast("錄音已存進筆記（只在這台裝置）");});return;}
+      restore(); const sl=getSelection(); const has=sl.rangeCount&&!sl.isCollapsed;
+      if(t.startsWith("hl:")){if(!has){toast("請先選取要標示的文字");return;}document.execCommand("styleWithCSS",false,true);document.execCommand("hiliteColor",false,HLC[t.slice(3)]);document.execCommand("styleWithCSS",false,false);fixSpans();}
+      else if(t==="bold"||t==="underline"){document.execCommand("styleWithCSS",false,false);document.execCommand(t);}
+      else if(t==="clear"){if(!has){toast("請先選取要清除格式的文字");return;}const r=sl.getRangeAt(0);ed.querySelectorAll("mark,b,strong,u,i,em,span,font").forEach(el=>{if(r.intersectsNode(el))unwrapEl(el);});}
+      ed.dispatchEvent(new Event("input"));
+    };
+    $("#ntools").querySelectorAll("[data-t]").forEach(b=>{
+      b.addEventListener("pointerdown",e=>{e.preventDefault();});
+      b.addEventListener("mousedown",e=>{e.preventDefault();});
+      b.addEventListener("click",e=>{e.preventDefault();act(b.dataset.t);});
+    });
+    $("#ndone").onclick=()=>{n.title=title.value;n.html=cleanNoteHTML(ed.innerHTML);n.body=htmlToText(n.html);NoteEd.dirty=true;NoteEd.flushNow();NoteEd.mode="read";renderNoteEditor(id);toast("筆記已儲存");};
+    if(!n.body&&!n.title&&!(n.html||"").includes("aud"))setTimeout(()=>ed.focus(),250);
   }
   renderAnchors(n);
   $("#nback").onclick=()=>{NoteEd.flushNow();NoteEd.id=null;NoteEd.mode=null;Panels.open("notes",{});};
   $("#ndel").onclick=async()=>{if(!await ask("確定刪除這則筆記？","刪除",true))return;S.notes.delete(id);NoteEd.id=null;NoteEd.dirty=false;NoteEd.mode=null;if(!NoteEd.isNew)Store.write(id,null);NoteEd.isNew=false;rebuildNoteIndex();renderReader();Panels.open("notes",{});toast("已刪除");};
   $("#ncopy").onclick=()=>copyText(noteAsText(n));
 }
+document.addEventListener("selectionchange",()=>{const ed=document.getElementById("ned");const sl=getSelection();if(ed&&sl.rangeCount&&ed.contains(sl.anchorNode))NoteEd.range=sl.getRangeAt(0).cloneRange();});
 /* ---- 經文小視窗 ---- */
 function showVersePop(refsStr,el){
   const segs=refsStr.split(";").map(x=>{const [b,c,v1,v2,w]=x.split(".").map(Number);return {b,c,v1,v2,whole:!!w};});
@@ -1307,6 +1355,154 @@ function noteAsText(n){
   let out=(n.title?n.title+"\n\n":"")+(n.body||"");
   if(refs.length&&ents[0]){out+="\n\n— 經文 —";const seen=new Set();refs.forEach(r=>{const lab=refLabel(r);if(seen.has(lab)||r.whole)return;seen.add(lab);const t=[];for(let v=r.v1;v<=Math.min(r.v2,r.v1+29);v++){const x=verseText(ents[0].id,r.b,r.c,v);if(x)t.push(x);}out+=`\n${lab} ${t.join(" ")}`;});}
   return out;
+}
+
+/* ================= 筆記：格式、插入經文、錄音 ================= */
+const HLC={y:"#fff0a3",g:"#d5f0c6",p:"#ffd8e6"};
+const HLRGB={"rgb(255, 240, 163)":"y","rgb(213, 240, 198)":"g","rgb(255, 216, 230)":"p"};
+function htmlFromText(t){return esc(t||"").replace(/\n/g,"<br>");}
+function noteHTML(n){return n.html!=null?n.html:htmlFromText(n.body);}
+function unwrapEl(el){const p=el.parentNode;if(!p)return;while(el.firstChild)p.insertBefore(el.firstChild,el);p.removeChild(el);}
+function cleanNoteHTML(html){
+  const box=document.createElement("div"); box.innerHTML=html;
+  const walk=node=>{
+    for(const ch of [...node.childNodes]){
+      if(ch.nodeType===3)continue;
+      if(ch.nodeType!==1){ch.remove();continue;}
+      const tag=ch.tagName.toLowerCase();
+      if(tag==="div"&&ch.classList.contains("aud")){const a=ch.dataset.aid||"",d=ch.dataset.dur||"";for(const at of [...ch.attributes])ch.removeAttribute(at.name);ch.className="aud";ch.dataset.aid=a.replace(/[^\w-]/g,"");ch.dataset.dur=String(parseInt(d)||0);ch.setAttribute("contenteditable","false");ch.innerHTML="";continue;}
+      walk(ch);
+      const bg=(ch.style&&ch.style.backgroundColor)||"", fw=(ch.style&&ch.style.fontWeight)||"", td=(ch.style&&(ch.style.textDecorationLine||ch.style.textDecoration))||"";
+      let rep=null;
+      if(tag==="b"||tag==="strong")rep="b"; else if(tag==="u")rep="u"; else if(tag==="i"||tag==="em")rep="i";
+      else if(tag==="mark")rep="mark"; else if(tag==="br")rep="br";
+      else if(tag==="div"||tag==="p")rep="div"; else if(tag==="blockquote")rep="blockquote";
+      if(tag==="span"||tag==="font"){
+        if(HLRGB[bg]){const m=document.createElement("mark");m.dataset.c=HLRGB[bg];while(ch.firstChild)m.appendChild(ch.firstChild);ch.replaceWith(m);continue;}
+        if(fw==="bold"||parseInt(fw)>=600){const b=document.createElement("b");while(ch.firstChild)b.appendChild(ch.firstChild);ch.replaceWith(b);continue;}
+        if(/underline/.test(td)){const u=document.createElement("u");while(ch.firstChild)u.appendChild(ch.firstChild);ch.replaceWith(u);continue;}
+        unwrapEl(ch);continue;
+      }
+      if(!rep){unwrapEl(ch);continue;}
+      const keepC=rep==="mark"&&/^[ygp]$/.test(ch.dataset.c||"")?ch.dataset.c:null;
+      const isVq=rep==="blockquote";
+      for(const at of [...ch.attributes])ch.removeAttribute(at.name);
+      if(rep!==tag){const e=document.createElement(rep);while(ch.firstChild)e.appendChild(ch.firstChild);ch.replaceWith(e);if(keepC)e.dataset.c=keepC;if(isVq)e.className="vq";if(rep==="mark"&&!keepC)e.dataset.c="y";continue;}
+      if(rep==="mark")ch.dataset.c=keepC||"y";
+      if(isVq)ch.className="vq";
+    }
+  };
+  walk(box); return box.innerHTML;
+}
+function htmlToText(html){
+  const box=document.createElement("div");box.innerHTML=html;box.querySelectorAll(".aud").forEach(a=>a.remove());
+  let s=box.innerHTML.replace(/<br\s*\/?>/gi,"\n").replace(/<\/(div|p|blockquote)>/gi,"\n").replace(/<(div|p|blockquote)[^>]*>/gi,"\n").replace(/<[^>]+>/g,"");
+  const ta=document.createElement("textarea");ta.innerHTML=s;return ta.value.replace(/\n{3,}/g,"\n\n").trim();
+}
+function linkifyDOM(root){ // 只把文字裡的經文變成連結
+  const re=new RegExp(REF_RE.source,"gi"); const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); const nodes=[];
+  while(tw.nextNode()){const t=tw.currentNode;if(t.parentNode.closest&&t.parentNode.closest("a,.aud"))continue;re.lastIndex=0;if(re.test(t.nodeValue))nodes.push(t);}
+  nodes.forEach(t=>{const span=document.createElement("span");span.innerHTML=linkify(t.nodeValue);t.replaceWith(...span.childNodes);});
+}
+/* ---- 錄音（只存在這台裝置） ---- */
+const AudioStore={
+  async open(){if(this.db)return this.db;return this.db=await new Promise(res=>{try{const r=indexedDB.open("mybible-audio",1);r.onupgradeneeded=()=>r.result.createObjectStore("a");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch(e){res(null)}});},
+  async get(k){const d=await this.open();if(!d)return null;return new Promise(res=>{try{const q=d.transaction("a").objectStore("a").get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);}catch(e){res(null)}});},
+  async put(k,v){const d=await this.open();if(!d)return false;return new Promise(res=>{try{const tx=d.transaction("a","readwrite");tx.objectStore("a").put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);}catch(e){res(false)}});},
+};
+const fmtDur=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+let curAudio=null;
+async function hydrateAudio(root,editing){
+  for(const el of root.querySelectorAll(".aud")){
+    el.setAttribute("contenteditable","false");
+    const blob=await AudioStore.get(el.dataset.aid); const d=fmtDur(parseInt(el.dataset.dur)||0);
+    el.innerHTML=blob?`<button class="aplay" title="播放">${ICON.play}</button><span>錄音 ${d}</span>${editing?`<button class="adel" title="刪除錄音">${ICON.x}</button>`:""}`
+      :`<span class="muted">🎤 錄音 ${d}（存在另一台裝置）</span>${editing?`<button class="adel" title="刪除錄音">${ICON.x}</button>`:""}`;
+    const pb=el.querySelector(".aplay");
+    if(pb)pb.onclick=e=>{e.preventDefault();e.stopPropagation();
+      if(curAudio&&curAudio.el===el){if(curAudio.a.paused)curAudio.a.play();else curAudio.a.pause();return;}
+      if(curAudio){curAudio.a.pause();curAudio.el.classList.remove("playing");}
+      const a=new Audio(URL.createObjectURL(blob));curAudio={a,el};el.classList.add("playing");pb.innerHTML=ICON.pause;
+      a.onpause=()=>{pb.innerHTML=ICON.play;};a.onplay=()=>{pb.innerHTML=ICON.pause;};a.onended=()=>{pb.innerHTML=ICON.play;el.classList.remove("playing");curAudio=null;};
+      a.play().catch(()=>toast("無法播放這段錄音"));};
+    const db=el.querySelector(".adel");
+    if(db)db.onclick=async e=>{e.preventDefault();e.stopPropagation();if(!await ask("刪除這段錄音？","刪除",true))return;el.remove();const ed=$("#ned");if(ed)ed.dispatchEvent(new Event("input"));};
+  }
+}
+async function startRecording(onDone){
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast("這個瀏覽器不能錄音");return;}
+  let stream; try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){toast("沒有取得麥克風權限，請到 iPad 設定允許");return;}
+  const type=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+  const rec=new MediaRecorder(stream,type?{mimeType:type}:undefined); const chunks=[]; const t0=Date.now(); let timer;
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  rec.onstop=async()=>{clearInterval(timer);stream.getTracks().forEach(t=>t.stop());closeModal();
+    if(rec._cancel)return;
+    const blob=new Blob(chunks,{type:rec.mimeType||type||"audio/mp4"}); const sec=Math.max(1,Math.round((Date.now()-t0)/1000));
+    const aid="a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    if(!await AudioStore.put(aid,blob)){toast("錄音存檔失敗");return;}
+    onDone(aid,sec);};
+  modal(`<h3>錄音中</h3><div style="text-align:center;padding:10px 0"><div style="font-size:44px;font-variant-numeric:tabular-nums" id="recT">0:00</div><p class="hint">錄音只存在這台裝置，不會同步。</p></div>
+    <div class="acts"><button class="btn ghost" id="recX">取消</button><button class="btn" id="recStop" style="background:#c0392b;color:#fff">■ 停止並存進筆記</button></div>`);
+  timer=setInterval(()=>{const e=$("#recT");if(e)e.textContent=fmtDur(Math.round((Date.now()-t0)/1000));},500);
+  $("#recStop").onclick=()=>rec.state!=="inactive"&&rec.stop();
+  $("#recX").onclick=()=>{rec._cancel=true;rec.state!=="inactive"&&rec.stop();};
+  rec.start(1000);
+}
+/* ---- 把經文加到筆記 ---- */
+function verseSnippet(keys,mode,ver){
+  const groups=keysLabel(keys);
+  if(mode==="ref") return groups.map(g=>esc(refLabel(g))).join("、")+"&nbsp;";
+  const ents=primaryEntries().filter(e=>S.bibles[e.id]); const zh=ents.find(e=>S.bibles[e.id].lang!=="en")||ents[0]; const en=ents.find(e=>S.bibles[e.id].lang==="en"&&e!==zh);
+  return groups.map(g=>{const line=e=>{const p=[];for(let v=g.v1;v<=g.v2;v++){const t=verseText(e.id,g.b,g.c,v);if(t)p.push((g.v2>g.v1?v+" ":"")+t);}return esc(p.join(" "));};
+    return `<blockquote class="vq"><b>${esc(refLabel(g))}</b><br>${zh?line(zh):""}${ver==="both"&&en?`<br><i>${line(en)}</i>`:""}</blockquote>`;}).join("")+"<div><br></div>";
+}
+function insertIntoEditor(html){
+  const ed=$("#ned"); if(!ed)return false;
+  ed.focus(); const sel=getSelection();
+  if(NoteEd.range&&ed.contains(NoteEd.range.startContainer)){sel.removeAllRanges();sel.addRange(NoteEd.range);}
+  else{const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);sel.removeAllRanges();sel.addRange(r);}
+  if(!document.execCommand("insertHTML",false,html)){ed.insertAdjacentHTML("beforeend",html);}
+  ed.dispatchEvent(new Event("input")); return true;
+}
+function addVersesToNote(id,keys,mode,ver){
+  let n=S.notes.get(id); if(!n)return;
+  if(Object.isFrozen(n)||Object.isFrozen(n.anchors||[])){n={...n,anchors:[...(n.anchors||[])]};S.notes.set(id,n);}
+  const anch=new Set(n.anchors||[]); keys.forEach(k=>anch.add(k)); n.anchors=[...anch];
+  const snip=verseSnippet(keys,mode,ver);
+  if(NoteEd.id===id&&NoteEd.mode==="edit"&&$("#ned")&&Panels.cur==="notes"){NoteEd.obj=n;insertIntoEditor(snip);renderAnchors(n);toast("已加到筆記");return;}
+  const cur=noteHTML(n); n.html=cleanNoteHTML(cur+(cur&&!/<\/blockquote>$|<br>$/.test(cur)?"<br>":"")+snip); n.body=htmlToText(n.html);
+  NoteEd.id=id;NoteEd.obj=n;NoteEd.dirty=true;NoteEd.isNew=false;NoteEd.flushNow();
+  NoteEd.mode="edit";NoteEd.modeFor=id;NoteEd.range=null;Panels.open("notes",{edit:id});
+  setTimeout(()=>{const ed=$("#ned");if(ed){ed.focus();const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);}},250);
+  toast("已加到筆記");
+}
+function openAddToNote(keys){
+  const groups=keysLabel(keys); const lab=groups.map(g=>refLabel(g)).join("、");
+  let mode=LS.get("mybible.insMode")||"text", ver=LS.get("mybible.insVer")||"zh";
+  const editingOpen=NoteEd.id&&NoteEd.mode==="edit"&&Panels.cur==="notes"&&S.notes.get(NoteEd.id);
+  const recent=[...S.notes.entries()].filter(([id])=>!(editingOpen&&id===NoteEd.id)).sort((a,b)=>(b[1].updated||0)-(a[1].updated||0));
+  const title=n=>esc(n.title||(n.body||"").split("\n").find(x=>x.trim())||"（未命名筆記）").slice(0,40);
+  const draw=(q="")=>{
+    const list=recent.filter(([,n])=>!q||((n.title||"")+(n.body||"")).toLowerCase().includes(q.toLowerCase())).slice(0,8);
+    modal(`<h3>加到筆記</h3><p class="hint" style="margin:0 0 12px">已選：<b style="color:var(--accent)">${esc(lab)}</b></p>
+      <label class="f">放進筆記的方式</label>
+      <div class="seg"><button data-m="ref" class="${mode==="ref"?"on":""}">只放出處</button><button data-m="text" class="${mode==="text"?"on":""}">出處＋經文</button></div>
+      ${mode==="text"?`<div class="seg" style="margin-left:8px"><button data-v="zh" class="${ver==="zh"?"on":""}">和合本</button><button data-v="both" class="${ver==="both"?"on":""}">中英都放</button></div>`:""}
+      <label class="f" style="margin-top:16px">加到哪一則</label>
+      <div class="list" style="gap:6px">
+        ${editingOpen?`<div class="item" data-to="${NoteEd.id}" style="border-color:var(--accent)"><b>✎ 正在編輯的筆記</b><div class="meta">${title(S.notes.get(NoteEd.id))} · 放在游標的位置</div></div>`:""}
+        <div class="item" data-to="__new"><b>${ICON.plus} 新筆記</b></div>
+        <input id="atq" placeholder="搜尋其他筆記" value="${esc(q)}" style="margin:4px 0">
+        ${list.map(([id,n])=>`<div class="item" data-to="${id}"><b>${title(n)}</b><div class="meta">${fmtDate(n.updated||n.created)}</div></div>`).join("")}
+      </div><div class="acts"><button class="btn ghost" onclick="closeModal()">取消</button></div>`);
+    $("#mbox").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;LS.set("mybible.insMode",mode);draw($("#atq").value);});
+    $("#mbox").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ver=b.dataset.v;LS.set("mybible.insVer",ver);draw($("#atq").value);});
+    const qi=$("#atq"); qi.oninput=debounce(()=>{const v=qi.value;draw(v);const n=$("#atq");n.focus();n.setSelectionRange(v.length,v.length);},300);
+    $("#mbox").querySelectorAll("[data-to]").forEach(el=>el.onclick=()=>{closeModal();S.sel.clear();renderReader();renderAct();
+      let id=el.dataset.to; if(id==="__new"){id=newNoteId();S.notes.set(id,{title:"",body:"",html:"",anchors:[],created:Date.now(),updated:Date.now()});NoteEd.isNew=false;}
+      addVersesToNote(id,keys,mode,ver);});
+  };
+  draw();
 }
 
 /* --- 書籤與螢光筆 --- */
@@ -1361,7 +1557,7 @@ function renderSettings(){
   <div class="sec"><h4>從 Claude 舊版搬資料</h4><p class="hint">在舊版（Claude 裡的我的聖經）→ 設定 →「搬到離線版」複製資料，再貼到這裡。只要做一次。</p>
     <textarea id="oldData" style="min-height:70px" placeholder="貼上舊版複製的資料"></textarea><p style="margin:8px 0 0"><button class="btn ghost sm" id="oldImp">匯入</button></p></div>
   <div class="sec"><h4>備份</h4><button class="btn ghost sm" id="expNotes">${ICON.copy}複製全部筆記</button></div>
-  <div class="sec"><h4>資料來源</h4><p class="hint">和合本（1919，公版）、King James Version（公版）：midvash/bible-data<br>希臘文、希伯來文原文與字典：STEPBible.org，Tyndale House，CC BY 4.0<br>串珠：Treasury of Scripture Knowledge（MetaV 整理）</p><p class="hint">版本：離線版 2026.11.13</p></div>`);
+  <div class="sec"><h4>資料來源</h4><p class="hint">和合本（1919，公版）、King James Version（公版）：midvash/bible-data<br>希臘文、希伯來文原文與字典：STEPBible.org，Tyndale House，CC BY 4.0<br>串珠：Treasury of Scripture Knowledge（MetaV 整理）</p><p class="hint">版本：離線版 2026.12.27</p></div>`);
   const D=$("#dbody");
   const fs=$("#fs"),lh=$("#lh");
   fs.oninput=()=>{s.fontSize=+fs.value;$("#fsv").textContent=fs.value;applyTheme();};fs.onchange=saveSettings;

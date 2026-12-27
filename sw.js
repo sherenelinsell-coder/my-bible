@@ -1,5 +1,5 @@
 // 我的聖經 離線版 Service Worker
-const VER="mybible-2026-11-13a";
+const VER="mybible-2026-12-27a";
 const SHELL=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER&&k!=="mybible-fonts").map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
