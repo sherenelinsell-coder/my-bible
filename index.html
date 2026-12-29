@@ -283,6 +283,8 @@ blockquote.vq i{font-style:normal;font-family:Georgia,serif;color:var(--muted);f
 .aud button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;color:var(--accent)}
 .aud .aplay{background:var(--accent);color:#fff}
 .aud .aplay svg{width:16px;height:16px}.aud .adel svg{width:16px;height:16px}
+.ntools.kb{position:fixed;left:0;right:0;top:auto;margin:0;padding:8px 12px;border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 14px rgba(0,0,0,.08);z-index:60}
+.justadded{animation:justadded 1.6s ease-out}@keyframes justadded{0%,40%{background:var(--h-yellow)}100%{background:transparent}}
 .ntools{position:sticky;top:-14px;z-index:3;background:var(--bg);display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .tb{min-width:42px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;color:var(--fg)}
 .tb:active{background:var(--accent-soft)}
@@ -1299,6 +1301,13 @@ function renderNoteEditor(id){
       b.addEventListener("mousedown",e=>{e.preventDefault();});
       b.addEventListener("click",e=>{e.preventDefault();act(b.dataset.t);});
     });
+    const tb=$("#ntools"), vv=window.visualViewport, touch=matchMedia("(pointer:coarse)").matches;
+    const place=()=>{if(!tb.classList.contains("kb")||!vv)return;tb.style.top=(vv.offsetTop+vv.height-tb.offsetHeight)+"px";};
+    if(touch&&vv){
+      ed.addEventListener("focus",()=>{tb.classList.add("kb");place();setTimeout(place,350);});
+      ed.addEventListener("blur",()=>{setTimeout(()=>{if(document.activeElement!==ed){tb.classList.remove("kb");tb.style.top="";}},150);});
+      vv.addEventListener("resize",place); vv.addEventListener("scroll",place);
+    }
     $("#ndone").onclick=()=>{n.title=title.value;n.html=cleanNoteHTML(ed.innerHTML);n.body=htmlToText(n.html);NoteEd.dirty=true;NoteEd.flushNow();NoteEd.mode="read";renderNoteEditor(id);toast("筆記已儲存");};
     if(!n.body&&!n.title&&!(n.html||"").includes("aud"))setTimeout(()=>ed.focus(),250);
   }
@@ -1451,7 +1460,7 @@ async function startRecording(onDone){
 /* ---- 把經文加到筆記 ---- */
 function verseSnippet(keys,mode,ver){
   const groups=keysLabel(keys);
-  if(mode==="ref") return groups.map(g=>esc(refLabel(g))).join("、")+"&nbsp;";
+  if(mode==="ref") return "<span>"+groups.map(g=>esc(refLabel(g))).join("、")+"</span>&nbsp;";
   const ents=primaryEntries().filter(e=>S.bibles[e.id]); const zh=ents.find(e=>S.bibles[e.id].lang!=="en")||ents[0]; const en=ents.find(e=>S.bibles[e.id].lang==="en"&&e!==zh);
   return groups.map(g=>{const line=e=>{const p=[];for(let v=g.v1;v<=g.v2;v++){const t=verseText(e.id,g.b,g.c,v);if(t)p.push((g.v2>g.v1?v+" ":"")+t);}return esc(p.join(" "));};
     return `<blockquote class="vq"><b>${esc(refLabel(g))}</b><br>${zh?line(zh):""}${ver==="both"&&en?`<br><i>${line(en)}</i>`:""}</blockquote>`;}).join("")+"<div><br></div>";
@@ -1461,7 +1470,13 @@ function insertIntoEditor(html){
   ed.focus(); const sel=getSelection();
   if(NoteEd.range&&ed.contains(NoteEd.range.startContainer)){sel.removeAllRanges();sel.addRange(NoteEd.range);}
   else{const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);sel.removeAllRanges();sel.addRange(r);}
-  if(!document.execCommand("insertHTML",false,html)){ed.insertAdjacentHTML("beforeend",html);}
+  const r=sel.getRangeAt(0); r.deleteContents();
+  const tmp=document.createElement("div"); tmp.innerHTML=html;
+  const frag=document.createDocumentFragment(); const nodes=[...tmp.childNodes]; nodes.forEach(x=>frag.appendChild(x));
+  r.insertNode(frag);
+  const last=nodes[nodes.length-1]; if(last){const a=document.createRange();a.setStartAfter(last);a.collapse(true);sel.removeAllRanges();sel.addRange(a);NoteEd.range=a.cloneRange();}
+  const first=nodes.find(x=>x.nodeType===1)||nodes[0];
+  if(first){const el=first.nodeType===1?first:first.parentElement; if(el&&el!==ed){el.scrollIntoView({block:"center",behavior:"smooth"}); if(first.nodeType===1){first.classList.add("justadded");setTimeout(()=>first.classList.remove("justadded"),1600);}}}
   ed.dispatchEvent(new Event("input")); return true;
 }
 function addVersesToNote(id,keys,mode,ver){
